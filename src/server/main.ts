@@ -31,7 +31,14 @@ function setGameManager(m: GameManager) {
 
 const app = new Hono<{ Variables: { uuid: string } }>();
 
-app.use("*", logger());
+app.use("*", async (c, next) => {
+    if (c.req.path != "/api/get-robot-positions") {
+        logger();
+    }
+    
+    return await next()
+});
+
 app.onError((err, c) => {
   console.error("hono error:", err);
   return c.text("error", 500);

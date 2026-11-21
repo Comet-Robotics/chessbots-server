@@ -38,10 +38,15 @@ export type GridPosition = {
     y: number;
 }
 
+export function posEqual(a:GridPosition, b:GridPosition):boolean{
+    return ((a.x === b.x )&& (a.y === b.y));
+}
+
 export function positionFromSquare(square: Square): Position {
     let lettermap = new Map([['a', 0], ['b', 1], ['c', 2], ['d', 3], ['e', 4], ['f', 5], ['g', 6], ['h', 7], ['i', 8]])
     
-    return { x: lettermap.get(square.charAt(0))!, y: Number(square.charAt(1)) }
+    // TODO!!! this depends on the size of the outer ring of squares we have
+    return { x: lettermap.get(square.charAt(0))!+2, y: Number(square.charAt(1))+1 }
 }
 
 /**
@@ -55,7 +60,7 @@ export function positionFromGridPosition(gp: GridPosition): Position {
  * Converts a pixel Position to a GridPosition by rounding.
  */
 export function gridPositionFromPosition(pos: Position): GridPosition {
-    return { x: Math.round(pos.x), y: Math.round(pos.y) };
+    return { x: Math.floor(pos.x), y: Math.floor(pos.y) };
 }
 
 export function gridPositionFromSquare(square: Square): GridPosition {

@@ -49,7 +49,7 @@ export class TCPServer {
                 tunnel.address = mac;
                 let robot = this.robotManager.getRobot(robotId)
                 robot.setTunnel(tunnel);
-                robot.send({type:PacketType.SET_ABSOLUTE,x:robot.position.x,y:robot.position.y,rot:robot.heading});
+                robot.send({type:PacketType.SET_ABSOLUTE,x:robot.position.x+0.5,y:robot.position.y+0.5,rot:robot.heading});
 
             }).bind(this),
         );

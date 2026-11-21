@@ -12,6 +12,7 @@ export class MovePiece extends SequentialCommandGroup {
         public mainMove: Command,
         public noReverse: boolean = false,
     ) {
+        console.log("main")
         super([
             new ParallelCommandGroup(setupMoves),
             mainMove,
@@ -28,7 +29,7 @@ export class MovePiece extends SequentialCommandGroup {
                 setupMoves.map(
                     (command) =>
                         new CenterCommand(
-                            ([...command.requirements][0] as unknown as Robot).id,
+                            ([...command.requirements][0]),
                         ),
                 ),
             ),

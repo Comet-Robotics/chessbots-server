@@ -21,6 +21,7 @@ import type { GridPosition, Position } from "../../common/units";
 import { RobotId } from "../api/config";
 import { Move } from "../../common/chess";
 import { gameManager } from "../main";
+import { format } from "node:path";
 
 type GridMove = {
     from: GridPosition;
@@ -328,6 +329,7 @@ function constructFinalCommand(
     movingRobotId?: RobotId,
 ): MovePiece {
     const from = move.from;
+    console.log(move, from);
     const mainPiece = movingRobotId ?? robotManager.getRobotAtGridPos(from)!.id;
     const dirToEdge = directionToEdge(from);
 

@@ -1,4 +1,4 @@
-import { gridPositionFromPosition } from "../../common/units";
+import { gridPositionFromPosition, posEqual } from "../../common/units";
 import { Robot } from "./robot";
 import { config, RobotId } from "../api/config";
 import type { GridPosition, Position } from "../../common/units";
@@ -88,13 +88,14 @@ export class RobotManager {
      * Throws if no robot is found.
      */
     getRobotAtGridPos(pos: GridPosition): Robot | undefined {
+        let r:Robot|undefined = undefined
         this.robots.forEach((robot, _id) => {
-            if (gridPositionFromPosition(robot.position) == pos) {
-                return robot
+            if (posEqual(gridPositionFromPosition(robot.position), pos)) {
+                r=robot
             }
         })
 
-        return undefined
+        return r;
     }
 
     stopAllRobots() {

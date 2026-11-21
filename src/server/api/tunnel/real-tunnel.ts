@@ -113,7 +113,6 @@ export class RealBotTunnel extends BotTunnel {
             }
             // emit a action complete for further processing
             case PacketType.ACTION_SUCCESS: {
-                executor.commandComplete(packet.packetId);
                 this.emitter.emit(packet.packetId,{success:true});
                 break;
             }

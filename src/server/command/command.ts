@@ -64,7 +64,9 @@ export class ParallelCommandGroup extends Command {
     }
 
     public async inner_execute(): Promise<void> {
+        console.log("before par")
         const promises = this.commands.map(async (move) => {
+            console.log("par",move);
             return move.execute()
         })
 
@@ -86,12 +88,14 @@ export class SequentialCommandGroup extends Command {
         super()
 
         this.depth = commands.reduce((acc, command) => { return acc + command.depth }, 0)
+        console.log(this.commands);
     }
 
     public async inner_execute(): Promise<void> {
         let promise = Promise.resolve();
-
+        console.log("before seq")
         for (const command of this.commands) {
+            console.log("seq",command);
             await command.execute()
         }
     }

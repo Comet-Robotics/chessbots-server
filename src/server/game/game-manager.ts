@@ -364,7 +364,7 @@ export class PuzzleGameManager extends GameManager {
                 this.moveNumber++;
 
                 console.log("running executor");
-                console.dir(command, { depth: null });
+                //console.dir(command, { depth: null });
                 await executor.execute(command).catch((reason) => {
                     this.paused = true;
                     console.log(reason);
@@ -388,7 +388,7 @@ export class PuzzleGameManager extends GameManager {
                     this.chess.makeMove(this.moves[this.moveNumber]);
 
                     console.log("running executor");
-                    console.dir(command, { depth: null });
+                    //console.dir(command, { depth: null });
                     await executor.execute(command).catch((reason) => {
                         this.paused = true;
                         console.log(reason);

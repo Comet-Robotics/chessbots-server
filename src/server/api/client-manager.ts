@@ -79,7 +79,6 @@ export class ClientManager {
      * @returns the client type
      */
     public getClientType(id: string): ClientType | undefined {
-        console.log(`idL ${id}, hostid: ${this.hostId}, clientid: ${this.clientId}`)
         if (id === this.hostId) {
             return ClientType.HOST;
         } else if (id === this.clientId) {
