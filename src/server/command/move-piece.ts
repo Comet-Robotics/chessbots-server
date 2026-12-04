@@ -8,30 +8,21 @@ import { CenterCommand } from "./command";
  */
 export class MovePiece extends SequentialCommandGroup {
     constructor(
-        public setupMoves: SequentialCommandGroup[],
+        public setupMoves: ParallelCommandGroup,
         public mainMove: Command,
         public noReverse: boolean = false,
     ) {
         console.log("main")
         super([
-            new ParallelCommandGroup(setupMoves),
+            setupMoves,
             mainMove,
-            new ParallelCommandGroup(
-                setupMoves
-                    .map(
-                        (command) => (!noReverse ? command.reverse() : command),
-                        // .then(new RotateToStartCommand(command.robotId)), // TODO have rotatetostart at end of pathmat
-                    )
-                    .reverse(),
-            ),
+            setupMoves.reverse(),
 
             new ParallelCommandGroup(
-                setupMoves.map(
+                setupMoves.commands.map(
                     (command) =>
-                        new CenterCommand(
-                            ([...command.requirements][0]),
-                        ),
-                ),
+                        Array.from(command.requirements()).map((req) => new CenterCommand(req))
+                ).flat(),
             ),
         ]);
     }

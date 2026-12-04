@@ -22,12 +22,12 @@ export class CommandExecutor {
     private oldCommands: Command[] = [];
 
     private checkRequirements(command: Command): boolean {
-        for (const req of command.requirements) {
+        for (const req of command.requirements()) {
             for (const runningCmd of this.runningCommands) {
                 console.log(
                     `Checking requirement ${req} against running command ${runningCmd}`,
                 );
-                if (runningCmd.requirements.has(req)) {
+                if (runningCmd.requirements().has(req)) {
                     return false
                 }
             }

@@ -12,12 +12,6 @@ export abstract class Command {
     completed: boolean = false;
 
     /**
-     * The set of objects that this command requires to execute. Used to place mutexes on
-     * common resources to ensure they don't receive multiple inputs at once.
-     */
-    requirements: Set<RobotId> = new Set();
-
-    /**
      * The depth of the Command in Comand execution tree.
      * One command may call another, or call mutiple commands
      */
@@ -31,6 +25,11 @@ export abstract class Command {
         }
     }
 
+    /**
+     * The set of objects that this command requires to execute. Used to place mutexes on
+     * common resources to ensure they don't receive multiple inputs at once.
+     */
+    abstract requirements(): Set<RobotId>
     abstract inner_execute(): Promise<void>;
     abstract reverse(): Command
 
@@ -51,6 +50,7 @@ export abstract class Command {
 export class NoopCommand extends Command {
     public inner_execute(): Promise<void> { return Promise.resolve() }
     public reverse(): Command { return this }
+    public requirements(): Set<RobotId> { return new Set() }
 }
 
 /**
@@ -59,7 +59,8 @@ export class NoopCommand extends Command {
 export class ParallelCommandGroup extends Command {
     constructor(public readonly commands: Command[]) {
         super();
-
+        
+        this.commands = commands;
         this.depth = commands.map((c => c.depth)).reduce((a, b) => (a > b ? a : b));
     }
 
@@ -75,8 +76,16 @@ export class ParallelCommandGroup extends Command {
         return
     }
 
+    public push(command: Command) {
+        this.commands.push(command)
+    }
+    
     public reverse(): Command {
         return new ParallelCommandGroup(this.commands.map((c) => c.reverse()));
+    }
+
+    public requirements(): Set<RobotId> { 
+        return new Set(Array.from((this.commands.map((c) =>  Array.from(c.requirements())))).flat())
     }
 }
 
@@ -87,8 +96,13 @@ export class SequentialCommandGroup extends Command {
     constructor(public readonly commands: Command[]) {
         super()
 
+        this.commands = commands;
         this.depth = commands.reduce((acc, command) => { return acc + command.depth }, 0)
         console.log(this.commands);
+    }
+
+    public push(command: Command) {
+        this.commands.push(command)
     }
 
     public async inner_execute(): Promise<void> {
@@ -102,6 +116,11 @@ export class SequentialCommandGroup extends Command {
 
     public reverse(): Command {
         return new SequentialCommandGroup(this.commands.map((c) => c.reverse()).reverse());
+    }
+
+
+    public requirements(): Set<RobotId> { 
+        return new Set(Array.from((this.commands.map((c) =>  Array.from(c.requirements())))).flat())
     }
 }
 
@@ -128,6 +147,11 @@ export class CenterCommand extends Command {
 
     reverse(): Command {
         return new NoopCommand()
+    }
+
+
+    public requirements(): Set<RobotId> { 
+        return new Set([this.robotId])
     }
 }
 
@@ -271,6 +295,11 @@ export class AbsoluteMoveCommand extends Command {
 
         return new AbsoluteMoveCommand(this.robotId, this.saved_position, this.saved_rotation)
     }
+
+
+    public requirements(): Set<RobotId> { 
+        return new Set([this.robotId])
+    }
 }
 
 export class RelativeMoveCommand extends Command {
@@ -302,6 +331,10 @@ export class RelativeMoveCommand extends Command {
     reverse(): Command {
         let position = { x: -this.position.x, y: -this.position.y };
         return new RelativeMoveCommand(this.robotId, position, -this.rotation)
+    }
+    
+    public requirements(): Set<RobotId> { 
+        return new Set([this.robotId])
     }
 }
 // export function timeoutRetry<T>(

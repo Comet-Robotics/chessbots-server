@@ -348,7 +348,7 @@ function constructFinalCommand(
             // const mainTurn1 = constructRotateCommand(mainPiece, pos1, null);
             // const mainTurn2 = constructRotateCommand(mainPiece, pos2, pos1);
             // const mainTurn3 = constructRotateCommand(mainPiece, pos3, pos2);
-            const setupCommands: SequentialCommandGroup[] = [];
+            const setupCommands: ParallelCommandGroup = new ParallelCommandGroup([]);
 
             for (let x = 0; x < rotateCommands.length; x++) {
                 setupCommands.push(
@@ -379,7 +379,7 @@ function constructFinalCommand(
             const mainDrive1 = new AbsoluteMoveCommand(mainPiece, pos1, 0);
             const mainDrive2 = new AbsoluteMoveCommand(mainPiece, pos2, 0);
             const mainDrive3 = new AbsoluteMoveCommand(mainPiece, pos3, 0);
-            const setupCommands: SequentialCommandGroup[] = [];
+            const setupCommands: ParallelCommandGroup = new ParallelCommandGroup([]);
 
             for (let x = 0; x < rotateCommands.length; x++) {
                 setupCommands.push(
@@ -404,7 +404,7 @@ function constructFinalCommand(
                 movingRobotId ? { x: from.x + 0.5, y: from.y + 0.5 } : null;
             const mainDrive = new AbsoluteMoveCommand(mainPiece, pos, 0);
             const mainTurn = new AbsoluteMoveCommand(mainPiece, pos, 0);
-            const setupCommands: SequentialCommandGroup[] = [];
+            const setupCommands: ParallelCommandGroup = new ParallelCommandGroup([])
 
             for (let x = 0; x < rotateCommands.length; x++) {
                 setupCommands.push(
@@ -420,7 +420,7 @@ function constructFinalCommand(
     } else {
         console.log("no main piece");
         return new MovePiece(
-            [new SequentialCommandGroup([])],
+            new ParallelCommandGroup([]),
             new SequentialCommandGroup([]),
             noReverse,
         );
