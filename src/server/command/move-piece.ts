@@ -14,16 +14,17 @@ export class MovePiece extends SequentialCommandGroup {
     ) {
         console.log("main")
         super([
-            setupMoves,
-            mainMove,
-            setupMoves.reverse(),
-
             new ParallelCommandGroup(
                 setupMoves.commands.map(
                     (command) =>
                         Array.from(command.requirements()).map((req) => new CenterCommand(req))
                 ).flat(),
             ),
+            setupMoves,
+            mainMove,
+            setupMoves.reverse(),
+
+            
         ]);
     }
 }

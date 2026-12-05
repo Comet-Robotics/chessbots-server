@@ -61,7 +61,7 @@ export class ParallelCommandGroup extends Command {
         super();
         
         this.commands = commands;
-        this.depth = commands.map((c => c.depth)).reduce((a, b) => (a > b ? a : b));
+        this.depth = commands.map((c => c.depth)).reduce((a, b) => (a > b ? a : b),1);
     }
 
     public async inner_execute(): Promise<void> {
@@ -139,7 +139,7 @@ export class CenterCommand extends Command {
     public async inner_execute(): Promise<void> {
         const robot = robotManager.getRobot(this.robotId);
         
-        robot.send({
+        await robot.send({
             packetId:randomUUID(),
             type: PacketType.CENTER_SEND
         })

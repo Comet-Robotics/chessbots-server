@@ -169,7 +169,7 @@ export class RealBotTunnel extends BotTunnel {
             } else {
                 const callback = (args) => {
                     this.emitter.removeListener(packetId,callback);
-                    console.log("action complete");
+                    console.log("action complete", packetId);
                     if (args.success) res(packetId);
                     else rej(args.reason);
                 };
