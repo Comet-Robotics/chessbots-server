@@ -33,7 +33,9 @@ const app = new Hono<{ Variables: { uuid: string } }>();
 
 app.use("*", async (c, next) => {
     if (c.req.path != "/api/get-robot-positions") {
-        logger();
+        logger((log, ...rest: string[]) => {
+            console.log(process.uptime(), log, ...rest )
+        });
     }
     
     return await next()
